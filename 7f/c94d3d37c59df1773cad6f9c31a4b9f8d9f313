@@ -1,0 +1,16 @@
+Casks/claude-cook.rb
+  h_873c0fdf329c71 2-3
+Formula/claude-cook.rb
+  h_873c0fdf329c71 4-5
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "7fc94d3d37c59df1773cad6f9c31a4b9f8d9f313",
+  "prompts": {},
+  "humans": {
+    "h_873c0fdf329c71": {
+      "author": "perkzen <perko.domen@gmail.com>"
+    }
+  }
+}
