@@ -1,0 +1,16 @@
+Formula/claude-cook.rb
+  h_873c0fdf329c71 4-5,31
+README.md
+  h_873c0fdf329c71 16
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "afa0905a34983717330fa6ddcac98fc60852d2be",
+  "prompts": {},
+  "humans": {
+    "h_873c0fdf329c71": {
+      "author": "perkzen <perko.domen@gmail.com>"
+    }
+  }
+}
