@@ -1,0 +1,21 @@
+Formula/claude-cook.rb
+  s_6323c589e4faf2::t_35d18c3331a806 1-36
+README.md
+  s_6323c589e4faf2::t_3ebabd761f427e 1-16
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "9f0c2771586dbced5223152ddff38b670008582f",
+  "prompts": {},
+  "sessions": {
+    "s_6323c589e4faf2": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a278a1-259a-7073-9231-007992093d76",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "perkzen <perko.domen@gmail.com>"
+    }
+  }
+}
