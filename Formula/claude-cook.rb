@@ -1,8 +1,8 @@
 class ClaudeCook < Formula
   desc "Keep a MacBook awake with the lid closed from the menu bar"
   homepage "https://github.com/perkzen/claude-cook"
-  url "https://github.com/perkzen/claude-cook/archive/refs/tags/v0.1.3.tar.gz"
-  sha256 "ba37abb10290642960b1cdc9f0a4489b32d0c25576cbb191ff0398c5ffd4d65e"
+  url "https://github.com/perkzen/claude-cook/archive/refs/tags/v0.1.4.tar.gz"
+  sha256 "f8211d34bb174a69e443fdfb75b90dd9e3dbda1c05f2782907ae98c561c71f02"
 
   depends_on "xcodegen" => :build
   depends_on macos: :tahoe
@@ -28,7 +28,7 @@ class ClaudeCook < Formula
   def caveats
     <<~EOS
       Run claude-cook to open the menu bar app. Quit any other copy first.
-      Turn off Let Claude cook before uninstalling. Quitting leaves the setting active.
+      Turn off the main switch before uninstalling. Quitting leaves the setting active.
     EOS
   end
 

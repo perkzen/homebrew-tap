@@ -13,4 +13,4 @@ Quit any existing copy before switching installations. The app lives inside Home
 
 To upgrade, quit the app and run `brew upgrade perkzen/tap/claude-cook`, then run `claude-cook` again.
 
-Before uninstalling, switch off **Let Claude cook**, disable **Launch at login** and quit. Then run `brew uninstall claude-cook`. If you no longer use this tap, run `brew untap perkzen/tap`. See the [permission instructions](https://github.com/perkzen/claude-cook#permission) to remove the optional administrator rule.
+Before uninstalling, turn off the main switch, disable **Launch at login** and quit. Then run `brew uninstall claude-cook`. If you no longer use this tap, run `brew untap perkzen/tap`. See the [permission instructions](https://github.com/perkzen/claude-cook#permission) to remove the optional administrator rule.
