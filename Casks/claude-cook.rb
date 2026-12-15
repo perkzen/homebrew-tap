@@ -7,7 +7,7 @@ cask "claude-cook" do
   desc "Menu bar switch to keep a MacBook awake with the lid closed"
   homepage "https://github.com/perkzen/claude-cook"
 
-  depends_on macos: ">= :tahoe"
+  depends_on macos: :tahoe
 
   app "Claude Cook.app"
 
