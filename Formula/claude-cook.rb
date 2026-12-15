@@ -10,9 +10,11 @@ class ClaudeCook < Formula
 
   def install
     system "xcodegen", "generate"
+    # Homebrew already sandboxes the build. Swift cannot nest a second sandbox for @Observable.
     system "xcodebuild", "-project", "ClaudeCook.xcodeproj", "-scheme", "ClaudeCook",
                          "-configuration", "Release", "-destination", "platform=macOS",
-                         "-derivedDataPath", "build", "build"
+                         "-derivedDataPath", "build",
+                         "OTHER_SWIFT_FLAGS=$(inherited) -Xfrontend -disable-sandbox", "build"
     libexec.install "build/Build/Products/Release/Claude Cook.app"
     bin.mkpath
     launcher = bin/"claude-cook"
