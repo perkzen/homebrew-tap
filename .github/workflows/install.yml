@@ -1,0 +1,15 @@
+name: Test Homebrew install
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  install:
+    runs-on: macos-26
+    steps:
+      - run: brew install perkzen/tap/claude-cook
+      - run: brew test perkzen/tap/claude-cook
+      - run: test -x "$(command -v claude-cook)"
+      - run: brew uninstall claude-cook
