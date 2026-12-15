@@ -14,10 +14,13 @@ class ClaudeCook < Formula
                          "-configuration", "Release", "-destination", "platform=macOS",
                          "-derivedDataPath", "build", "build"
     libexec.install "build/Build/Products/Release/Claude Cook.app"
-    (bin/"claude-cook").write <<~SH
+    bin.mkpath
+    launcher = bin/"claude-cook"
+    launcher.write <<~SH
       #!/bin/sh
       exec /usr/bin/open "#{opt_libexec}/Claude Cook.app"
     SH
+    launcher.chmod 0755
   end
 
   def caveats
@@ -30,7 +33,8 @@ class ClaudeCook < Formula
   test do
     app = libexec/"Claude Cook.app"
     assert_path_exists app/"Contents/MacOS/Claude Cook"
-    assert_equal version.to_s, shell_output("/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' '#{app}/Contents/Info.plist'").strip
+    plist = app/"Contents/Info.plist"
+    assert_equal version.to_s, shell_output("plutil -extract CFBundleShortVersionString raw '#{plist}'").strip
     system "/usr/bin/codesign", "--verify", "--strict", app
   end
 end
