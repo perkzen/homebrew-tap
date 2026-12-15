@@ -1,0 +1,36 @@
+class ClaudeCook < Formula
+  desc "Keep a MacBook awake with the lid closed from the menu bar"
+  homepage "https://github.com/perkzen/claude-cook"
+  url "https://github.com/perkzen/claude-cook/archive/refs/tags/v0.1.2.tar.gz"
+  sha256 "604e723366feb5b9b5b778205e62bc93757e3ce2f3074aa97ac328ac253f6fbf"
+
+  depends_on "xcodegen" => :build
+  depends_on macos: :tahoe
+  depends_on xcode: ["26.0", :build]
+
+  def install
+    system "xcodegen", "generate"
+    system "xcodebuild", "-project", "ClaudeCook.xcodeproj", "-scheme", "ClaudeCook",
+                         "-configuration", "Release", "-destination", "platform=macOS",
+                         "-derivedDataPath", "build", "build"
+    libexec.install "build/Build/Products/Release/Claude Cook.app"
+    (bin/"claude-cook").write <<~SH
+      #!/bin/sh
+      exec /usr/bin/open "#{opt_libexec}/Claude Cook.app"
+    SH
+  end
+
+  def caveats
+    <<~EOS
+      Run claude-cook to open the menu bar app. Quit any other copy first.
+      Turn off Stay awake before uninstalling. Quitting leaves the setting active.
+    EOS
+  end
+
+  test do
+    app = libexec/"Claude Cook.app"
+    assert_path_exists app/"Contents/MacOS/Claude Cook"
+    assert_equal version.to_s, shell_output("/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' '#{app}/Contents/Info.plist'").strip
+    system "/usr/bin/codesign", "--verify", "--strict", app
+  end
+end
