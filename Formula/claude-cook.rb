@@ -1,10 +1,8 @@
 class ClaudeCook < Formula
   desc "Keep a MacBook awake with the lid closed from the menu bar"
   homepage "https://github.com/perkzen/claude-cook"
-  url "https://github.com/perkzen/claude-cook/archive/743a9309b42da9dd7639746dc0bcb49ee3f1f1a0.tar.gz"
-  version "0.1.4"
-  sha256 "e1e38ab82879d2accfeb29724922d35d8a44bb0c78fd1c39790fa4f69e2552c8"
-  revision 1
+  url "https://github.com/perkzen/claude-cook/archive/refs/tags/v0.1.5.tar.gz"
+  sha256 "83e09b1b98d05dba0977df5fec8bc56fa3e1b47d3aa7fc83974f3dff52b0a67e"
 
   depends_on macos: :tahoe
 
