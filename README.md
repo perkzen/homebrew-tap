@@ -4,7 +4,7 @@
 
 ### Homebrew formula (build from source)
 
-The formula runs [the local Swift build script](https://github.com/perkzen/claude-cook/blob/main/Scripts/build-local.sh). Apple Command Line Tools 26 or later are sufficient for the script. It needs neither full Xcode nor XcodeGen.
+The formula runs [the local Swift build script](https://github.com/perkzen/claude-cook/blob/main/Scripts/build-local.sh). It does not require XcodeGen. Standalone Command Line Tools 26.6 worked in testing. With the 27.3 tools, use full Xcode for the SwiftUI macros.
 
 Homebrew checks developer tools before running any source build. On macOS 27 it requires Command Line Tools 27 and, if installed, Xcode 27 or later. If Homebrew rejects older tools, you can [run the script directly](https://github.com/perkzen/claude-cook#build-from-source-with-apple-command-line-tools).
 
