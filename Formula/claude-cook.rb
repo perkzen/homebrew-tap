@@ -1,21 +1,16 @@
 class ClaudeCook < Formula
   desc "Keep a MacBook awake with the lid closed from the menu bar"
   homepage "https://github.com/perkzen/claude-cook"
-  url "https://github.com/perkzen/claude-cook/archive/refs/tags/v0.1.4.tar.gz"
-  sha256 "f8211d34bb174a69e443fdfb75b90dd9e3dbda1c05f2782907ae98c561c71f02"
+  url "https://github.com/perkzen/claude-cook/archive/743a9309b42da9dd7639746dc0bcb49ee3f1f1a0.tar.gz"
+  version "0.1.4"
+  sha256 "e1e38ab82879d2accfeb29724922d35d8a44bb0c78fd1c39790fa4f69e2552c8"
+  revision 1
 
-  depends_on "xcodegen" => :build
   depends_on macos: :tahoe
-  depends_on xcode: ["26.0", :build]
 
   def install
-    system "xcodegen", "generate"
-    # Homebrew already sandboxes the build. Swift cannot nest a second sandbox for @Observable.
-    system "xcodebuild", "-project", "ClaudeCook.xcodeproj", "-scheme", "ClaudeCook",
-                         "-configuration", "Release", "-destination", "platform=macOS",
-                         "-derivedDataPath", "build",
-                         "OTHER_SWIFT_FLAGS=$(inherited) -Xfrontend -disable-sandbox", "build"
-    libexec.install "build/Build/Products/Release/Claude Cook.app"
+    system "./Scripts/build-local.sh", "--homebrew"
+    libexec.install "build/Local/Claude Cook.app"
     bin.mkpath
     launcher = bin/"claude-cook"
     launcher.write <<~SH
