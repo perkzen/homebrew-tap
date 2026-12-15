@@ -9,7 +9,13 @@ jobs:
   install:
     runs-on: macos-26
     steps:
-      - run: brew install perkzen/tap/claude-cook
+      - run: brew install --formula perkzen/tap/claude-cook
       - run: brew test perkzen/tap/claude-cook
       - run: test -x "$(command -v claude-cook)"
-      - run: brew uninstall claude-cook
+      - run: brew uninstall --formula claude-cook
+  cask:
+    runs-on: macos-26
+    steps:
+      - run: brew install --cask perkzen/tap/claude-cook
+      - run: codesign --verify --strict "/Applications/Claude Cook.app"
+      - run: brew uninstall --cask claude-cook
