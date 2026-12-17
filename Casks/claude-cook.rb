@@ -1,6 +1,6 @@
 cask "claude-cook" do
-  version "0.1.6"
-  sha256 "57a74a8d5864a511c4c0be5699d83f84d800cef3e42b67393c78fd46a13db56c"
+  version "0.1.7"
+  sha256 "81da3f5fd8edd4c6d4e6d55147fcd68b37bcf7107499081d89c30f3caf996ab7"
 
   url "https://github.com/perkzen/claude-cook/releases/download/v#{version}/Claude-Cook-#{version}.dmg"
   name "Claude Cook"
